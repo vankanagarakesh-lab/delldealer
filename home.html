@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dell Service Dealer - Financial District Hyderabad</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(-45deg,#001b44,#0076ce,#00a2ff,#001f5c);
+background-size:400% 400%;
+animation:bgMove 12s ease infinite;
+color:white;
+overflow-x:hidden;
+position:relative;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Mouse Glow */
+
+.glow{
+position:fixed;
+width:250px;
+height:250px;
+background:radial-gradient(circle,
+rgba(255,255,255,.18),
+transparent 70%);
+border-radius:50%;
+pointer-events:none;
+transform:translate(-50%,-50%);
+z-index:0;
+}
+
+/* Floating particles */
+
+.particle{
+position:absolute;
+width:6px;
+height:6px;
+background:white;
+border-radius:50%;
+opacity:.5;
+animation:particles linear infinite;
+}
+
+@keyframes particles{
+
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+
+50%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-20vh);
+opacity:0;
+}
+
+}
+
+/* Navbar */
+
+.navbar{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 50px;
+background:rgba(255,255,255,.1);
+backdrop-filter:blur(15px);
+z-index:1000;
+transition:.5s;
+}
+
+.navbar:hover{
+background:rgba(255,255,255,.15);
+}
+
+.logo img{
+height:50px;
+transition:.5s;
+}
+
+.logo img:hover{
+transform:scale(1.15) rotate(5deg);
+filter:drop-shadow(0 0 20px white);
+}
+
+.nav-links{
+display:flex;
+list-style:none;
+}
+
+.nav-links li{
+margin-left:35px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+font-weight:bold;
+position:relative;
+transition:.4s;
+}
+
+.nav-links a:hover{
+color:#00eaff;
+}
+
+.nav-links a::after{
+content:"";
+position:absolute;
+width:0%;
+height:2px;
+bottom:-5px;
+left:0;
+background:white;
+transition:.4s;
+}
+
+.nav-links a:hover::after{
+width:100%;
+}
+
+/* Hero */
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+position:relative;
+z-index:2;
+}
+
+.hero h1{
+font-size:65px;
+margin-bottom:20px;
+overflow:hidden;
+white-space:nowrap;
+border-right:4px solid white;
+animation:
+typing 4s steps(40,end),
+blink .7s infinite;
+}
+
+@keyframes typing{
+from{width:0}
+to{width:100%}
+}
+
+@keyframes blink{
+50%{border-color:transparent;}
+}
+
+.hero p{
+font-size:22px;
+max-width:800px;
+line-height:1.6;
+margin-bottom:30px;
+animation:fadeUp 2s;
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.btn{
+padding:15px 35px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+margin:10px;
+font-size:18px;
+font-weight:bold;
+transition:.5s;
+position:relative;
+overflow:hidden;
+}
+
+.primary{
+background:white;
+color:#0076ce;
+}
+
+.secondary{
+background:transparent;
+border:2px solid white;
+color:white;
+}
+
+.btn:hover{
+transform:translateY(-10px) scale(1.05);
+box-shadow:0 0 25px white;
+}
+
+.btn::before{
+content:"";
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:rgba(255,255,255,.3);
+transition:0.8s;
+}
+
+.btn:hover::before{
+left:100%;
+}
+
+/* Statistics */
+
+.stats{
+
+padding:60px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:30px;
+text-align:center;
+
+}
+
+.stat-card{
+
+background:rgba(255,255,255,.1);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:20px;
+transition:.5s;
+
+}
+
+.stat-card:hover{
+
+transform:translateY(-15px);
+box-shadow:0 0 25px rgba(255,255,255,.4);
+
+}
+
+.stat-card h1{
+
+font-size:45px;
+color:#00eaff;
+
+}
+
+/* Services */
+
+.features{
+
+padding:80px;
+text-align:center;
+
+}
+
+.cards{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+margin-top:50px;
+
+}
+
+.card{
+
+padding:25px;
+background:rgba(255,255,255,.1);
+backdrop-filter:blur(10px);
+border-radius:20px;
+transition:.6s;
+position:relative;
+overflow:hidden;
+
+}
+
+.card:hover{
+
+transform:
+translateY(-15px)
+scale(1.05);
+
+box-shadow:
+0 0 25px white;
+
+}
+
+.card::before{
+
+content:"";
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,.3),
+transparent
+);
+
+transition:1s;
+
+}
+
+.card:hover::before{
+left:100%;
+}
+
+footer{
+
+padding:30px;
+text-align:center;
+background:rgba(0,0,0,.3);
+
+}
+
+.scroll{
+margin-top:40px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow" id="glow"></div>
+
+<nav class="navbar">
+
+<div class="logo">
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Dell_Logo.svg">
+</div>
+
+<ul class="nav-links">
+<li><a href="home.html">Home</a></li>
+<li><a href="service.html">Services</a></li>
+<li><a href="location.html">Location</a></li>
+<li><a href="contact.php">Contact</a></li>
+</ul>
+
+</nav>
+
+<section class="hero">
+
+<h1>WELCOME TO DELL SERVICE DEALER</h1>
+
+<p>
+Official Dell Service Center at Financial District, Hyderabad.
+Repair, upgrades, support and enterprise technology services.
+</p>
+
+<div>
+<button class="btn primary">Book Service</button>
+<button class="btn secondary">View Services</button>
+</div>
+
+<div class="scroll">
+⬇ Scroll Down
+</div>
+
+</section>
+
+<section class="stats">
+
+<div class="stat-card">
+<h1>10K+</h1>
+<p>Happy Customers</p>
+</div>
+
+<div class="stat-card">
+<h1>5K+</h1>
+<p>Repairs Completed</p>
+</div>
+
+<div class="stat-card">
+<h1>4.9★</h1>
+<p>Customer Rating</p>
+</div>
+
+<div class="stat-card">
+<h1>24/7</h1>
+<p>Technical Support</p>
+</div>
+
+</section>
+
+<section class="features">
+
+<h2>Our Services</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>💻 Laptop Repair</h3>
+<p>Professional Dell repair solutions.</p>
+</div>
+
+<div class="card">
+<h3>⚙ Hardware Upgrade</h3>
+<p>RAM, SSD and performance upgrades.</p>
+</div>
+
+<div class="card">
+<h3>🔒 Security Solutions</h3>
+<p>Data protection and cybersecurity.</p>
+</div>
+
+<div class="card">
+<h3>☁ Cloud Services</h3>
+<p>Cloud and enterprise support.</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<h3>Dell Service Dealer</h3>
+<p>📍 Financial District, Hyderabad</p>
+<p>📞 +91 9876543210</p>
+
+</footer>
+
+<script>
+
+const glow=document.getElementById("glow");
+
+document.addEventListener("mousemove",(e)=>{
+glow.style.left=e.clientX+"px";
+glow.style.top=e.clientY+"px";
+});
+
+for(let i=0;i<50;i++){
+
+let p=document.createElement("div");
+
+p.className="particle";
+
+p.style.left=Math.random()*100+"vw";
+
+let size=Math.random()*8+3;
+
+p.style.width=size+"px";
+p.style.height=size+"px";
+
+p.style.animationDuration=
+(Math.random()*10+5)+"s";
+
+document.body.appendChild(p);
+
+}
+
+</script>
+
+</body>
+</html>
